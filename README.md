@@ -1,320 +1,123 @@
-# 🌿 PlantDoctor AI
-### AI-Powered Plant Disease Detection & Smart Treatment Recommendation Platform
+# 🌿 Plant Doctor AI - Enterprise SaaS Platform
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-18-blue?logo=react">
-  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi">
-  <img src="https://img.shields.io/badge/Python-3.11-yellow?logo=python">
-  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-red?logo=opencv">
-  <img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch">
-  <img src="https://img.shields.io/badge/License-MIT-success">
-</p>
+[![Stack](https://img.shields.io/badge/Stack-React%20%7C%20FastAPI%20%7C%20PyTorch%20%7C%20OpenCV-emerald)](#)
+[![License](https://img.shields.io/badge/License-MIT-blue)](#)
+
+**Plant Doctor AI** is a production-grade full-stack SaaS application for plant pathology identification, leaf lesion bounding box visualization, treatment plan generation, recovery tracking, botanical knowledge base, and agronomic analytics.
 
 ---
 
-## 📖 Overview
-
-**PlantDoctor AI** is a full-stack AI-powered SaaS platform that helps identify plant diseases and nutrient deficiencies from leaf images.
-
-Using Computer Vision and Deep Learning, the application analyzes uploaded plant images, detects affected regions, estimates disease severity, and provides evidence-based treatment recommendations.
-
-The platform is designed for:
-
-- 🌱 Home gardeners
-- 🚜 Farmers
-- 🧑‍🔬 Agricultural researchers
-- 🌾 Agronomists
-- 🏢 Plant health organizations
-
----
-
-## ✨ Features
-
-### 🤖 AI Plant Diagnosis
-
-- Upload plant leaf images
-- AI-powered disease prediction
-- Nutrient deficiency detection
-- Disease severity estimation
-- Confidence scoring
-- Lesion region detection
-
----
-
-### 🩺 Smart Diagnosis Dashboard
-
-- Primary diagnosis
-- Detected symptoms
-- Severity level
-- Diagnosis status
-- Affected leaf percentage
-- Lesion count
-- AI-generated pathology visualization
-
----
-
-### 🌿 Treatment Recommendation Engine
-
-Receive structured treatment recommendations including:
-
-- Organic remedies
-- Chemical treatment
-- Watering recommendations
-- Prevention guidelines
-- First-aid actions
-
----
-
-### 📚 Plant Knowledge Base
-
-- Plant library
-- Disease library
-- Common symptoms
-- Treatment information
-- Preventive care
-
----
-
-### 📊 Analytics Dashboard
-
-Track plant health through:
-
-- Scan history
-- Disease statistics
-- Detection analytics
-- Plant health trends
-
----
-
-### 👥 Community
-
-- Plant care discussions
-- Knowledge sharing
-- Disease reports
-- Community recommendations
-
----
-
-## 🖥️ Screenshots
-
-> Add screenshots here after deployment.
-
-| Dashboard | AI Diagnosis |
-|------------|--------------|
-| Add Screenshot | Add Screenshot |
-
----
-
-# 🧠 AI Workflow
+## 🏗 Repository Structure
 
 ```
-Upload Image
-      │
-      ▼
-Leaf Detection
-      │
-      ▼
-Image Processing
-      │
-      ▼
-Disease Classification
-      │
-      ▼
-Lesion Detection
-      │
-      ▼
-Severity Analysis
-      │
-      ▼
-Treatment Recommendation
-      │
-      ▼
-Save Scan History
+plant-doctor-ai/
+├── docker-compose.yml          # Multi-container orchestration (Postgres, FastAPI, Nginx)
+├── README.md                   # System documentation
+├── .env.example                # Environment variables template
+├── backend/                    # Python FastAPI Backend
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── alembic.ini
+│   ├── .env.example
+│   └── app/
+│       ├── main.py             # FastAPI entrypoint with CORS & static mounts
+│       ├── config.py           # Pydantic Settings configuration
+│       ├── database.py         # Async SQLAlchemy 2.0 Engine & session management
+│       ├── models/             # User, Scan, Plant, Disease, Community ORM Models
+│       ├── schemas/            # Pydantic v2 Request & Response Schemas
+│       ├── api/                # Auth, Scans, Plants, Diseases, Analytics, Community API Routers
+│       ├── services/           # PyTorch Inference Engine & OpenCV Image Processor
+│       └── seed/               # Botanical sample catalog database seed script
+└── frontend/                   # React + TypeScript + Vite Frontend
+    ├── Dockerfile
+    ├── package.json
+    ├── vite.config.ts
+    ├── tailwind.config.js
+    └── src/
+        ├── index.css           # Glassmorphism design system & laser scan keyframes
+        ├── types/              # TypeScript Interfaces (User, ScanResult, Plant, Disease)
+        ├── services/           # Axios API Client with JWT Interceptors & Mock Fallbacks
+        ├── store/              # Zustand Stores (Auth, Theme, Scan, Library)
+        ├── hooks/              # WebRTC Live Camera Custom Hook (`useCamera`)
+        ├── components/         # Reusable UI & Layout Components (Sidebar, Navbar, Modal, etc.)
+        └── pages/              # Dashboard, Scanner, History, Libraries, Analytics, Community, Settings
 ```
 
 ---
 
-# 🛠 Tech Stack
+## ⚡ Tech Stack
 
-## Frontend
+### Frontend
+- **Framework**: React 18 + TypeScript + Vite
+- **Styling**: Tailwind CSS + Glassmorphism UI tokens
+- **Animations**: Framer Motion
+- **State Management**: Zustand
+- **Routing**: React Router v6
+- **Charts & Visuals**: Recharts
+- **Icons**: Lucide React
 
-- React
-- TypeScript
-- Vite
-- React Router
-- Framer Motion
-- Axios
-- Lucide Icons
-
----
-
-## Backend
-
-- FastAPI
-- Python
-- SQLAlchemy
-- Pydantic
-- JWT Authentication
+### Backend
+- **Framework**: Python 3.11 + FastAPI
+- **Computer Vision**: OpenCV (`opencv-python-headless`) for contour extraction & leaf lesion masks
+- **AI Neural Net**: PyTorch (`torch`, `torchvision`) ResNet/MobileNet vision pathology classifier
+- **Database ORM**: SQLAlchemy 2.0 (Async) + Alembic
+- **Database Engine**: PostgreSQL (or SQLite fallback for zero-config local testing)
+- **Authentication**: JWT Tokens + bcrypt password hashing
 
 ---
 
-## AI & Computer Vision
+## 🚀 Quick Start (Local Development)
 
-- PyTorch
-- OpenCV
-- NumPy
-- Pillow
-
----
-
-## Database
-
-- SQLite (Development)
-- PostgreSQL Ready
-
----
-
-# 📂 Project Structure
-
-```
-PlantDoctor-AI/
-
-├── frontend/
-│   ├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── hooks/
-│   ├── services/
-│   └── assets/
-│
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── models/
-│   │   ├── services/
-│   │   ├── schemas/
-│   │   ├── database.py
-│   │   └── main.py
-│   │
-│   └── requirements.txt
-│
-└── README.md
-```
-
----
-
-# 🚀 Installation
-
-## Clone Repository
-
-```bash
-git clone https://github.com/yourusername/PlantDoctor-AI.git
-
-cd PlantDoctor-AI
-```
-
----
-
-## Frontend
-
-```bash
-npm install
-
-npm run dev
-```
-
----
-
-## Backend
-
+### 1. Backend Setup
 ```bash
 cd backend
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+# On Linux/macOS:
+source venv/bin/activate
 
 pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+*Backend API Docs will be live at: `http://localhost:8000/docs`*
 
-uvicorn app.main:app --reload
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+*Frontend web application will run at: `http://localhost:3000`*
+
+---
+
+## 🐳 Docker Deployment
+
+To launch the full production stack (PostgreSQL + FastAPI + Nginx Frontend):
+
+```bash
+docker-compose up --build -d
 ```
 
 ---
 
-# 🎯 Current Capabilities
+## 📡 REST API Documentation Overview
 
-- ✅ AI Disease Detection
-- ✅ Nutrient Deficiency Detection
-- ✅ Lesion Visualization
-- ✅ Treatment Recommendations
-- ✅ Plant Library
-- ✅ Disease Library
-- ✅ Scan History
-- ✅ Analytics Dashboard
-- ✅ Authentication
-- ✅ Community Module
-
----
-
-# 💡 Future Improvements
-
-- Weather-based disease prediction
-- Mobile application
-- Multi-language support
-- Plant growth monitoring
-- IoT sensor integration
-- Explainable AI (XAI)
-- Real-time camera diagnosis
-- PDF report generation
-- Disease progression tracking
-- Expert consultation
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/v1/auth/register` | Register new user account |
+| `POST` | `/api/v1/auth/login` | Obtain JWT Access Token |
+| `POST` | `/api/v1/scans/analyze` | Upload leaf photo for OpenCV & PyTorch AI pathology diagnosis |
+| `GET` | `/api/v1/scans` | List user scan diagnosis history |
+| `GET` | `/api/v1/scans/{id}` | Get detailed scan report with bounding boxes |
+| `PUT` | `/api/v1/scans/{id}/recovery` | Update plant recovery status & care log notes |
+| `GET` | `/api/v1/plants` | Query searchable botanical plant library |
+| `GET` | `/api/v1/diseases` | Query plant pathology disease encyclopedia |
+| `GET` | `/api/v1/analytics/overview` | Fetch SaaS analytics KPI metrics & health trend charts |
+| `GET` | `/api/v1/community/posts` | Fetch community agronomy Q&A forum feed |
 
 ---
 
-# 🎨 UI Highlights
-
-- Modern SaaS Dashboard
-- Glassmorphism Interface
-- Responsive Design
-- Smooth Animations
-- Dark Theme
-- Interactive Analytics
-- Professional Data Visualization
-
----
-
-# 📈 Use Cases
-
-- Early disease detection
-- Nutrient deficiency diagnosis
-- Smart farming
-- Home gardening
-- Agricultural education
-- Plant pathology research
-
----
-
-# 🤝 Contributing
-
-Contributions are welcome!
-
-1. Fork the repository
-2. Create a new feature branch
-3. Commit your changes
-4. Push to your branch
-5. Open a Pull Request
-
----
-
-# 📜 License
-
-This project is licensed under the MIT License.
-
----
-
-# 👩‍💻 Author
-
-**Titiksha Yadav**
-
-UI/UX Designer • AI Enthusiast • HCI Researcher • Electronics Engineering Student
-
-
----
-
-## ⭐ If you found this project useful, consider giving it a star!
+## 📜 License
+Licensed under the MIT License.
